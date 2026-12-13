@@ -87,12 +87,23 @@ void MainWindow::buildUi()
     addButton("-", 3, 3);
 
     QPushButton *clearButton = addButton("C", 4, 0);
-    addButton("0", 4, 1);
-    QPushButton *equalsButton = addButton("=", 4, 2);
-    addButton("+", 4, 3);
+addButton("0", 4, 1);
 
-    // Backspace gets its own row, spanning the full width of the keypad.
-    QPushButton *backspaceButton = addButton(QString::fromUtf8("\xe2\x8c\xab"), 5, 0, 4); // ⌫
+// Backspace moves to the previous equals position.
+QPushButton *backspaceButton = addButton(
+    QString::fromUtf8("\xe2\x8c\xab"), 4, 2
+);
+
+addButton("+", 4, 3);
+
+// Equals moves to the bottom row and spans all 4 columns.
+QPushButton *equalsButton = addButton("=", 5, 0, 4);
+
+// Backspace: same symbol size as other operators
+backspaceButton->setStyleSheet("font-size: 14px;");
+
+// Equals: bigger symbol, same button box
+equalsButton->setStyleSheet("font-size: 40px;");
 
     // "C", "⌫" and "=" each behave differently from the plain
     // digit/operator buttons, so reconnect them to their own slots.
